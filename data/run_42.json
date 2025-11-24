@@ -1,0 +1,85 @@
+{
+  "run_id": "run_42",
+  "model_name": "credit_risk_classifier",
+  "model_version": "v2.3",
+  "timestamp": "2025-11-20T14:30:00Z",
+  "deployment_env": "production",
+  "metrics": {
+    "train": {
+      "accuracy": 0.89,
+      "precision": 0.87,
+      "recall": 0.85,
+      "f1_score": 0.86,
+      "auc_roc": 0.92
+    },
+    "validation": {
+      "accuracy": 0.87,
+      "precision": 0.85,
+      "recall": 0.83,
+      "f1_score": 0.84,
+      "auc_roc": 0.90
+    },
+    "production": {
+      "accuracy": 0.72,
+      "precision": 0.68,
+      "recall": 0.70,
+      "f1_score": 0.69,
+      "auc_roc": 0.75,
+      "samples_evaluated": 15420
+    }
+  },
+  "data_drift": {
+    "global_drift_score": 0.38,
+    "drift_detection_method": "PSI",
+    "drifted_features": [
+      {
+        "feature_name": "income",
+        "drift_score": 0.42,
+        "severity": "high",
+        "distribution_shift": "mean increased by 28%"
+      },
+      {
+        "feature_name": "debt_to_income_ratio",
+        "drift_score": 0.35,
+        "severity": "medium",
+        "distribution_shift": "variance increased by 45%"
+      },
+      {
+        "feature_name": "credit_history_length",
+        "drift_score": 0.29,
+        "severity": "medium",
+        "distribution_shift": "median decreased by 12%"
+      }
+    ],
+    "stable_features": ["age", "employment_status", "loan_amount"]
+  },
+  "data_quality": {
+    "missing_values_rate": 0.08,
+    "outliers_rate": 0.12,
+    "duplicate_rate": 0.003,
+    "schema_violations": 2,
+    "features_with_issues": [
+      {
+        "feature_name": "income",
+        "missing_rate": 0.15,
+        "outliers_detected": 234
+      },
+      {
+        "feature_name": "employment_status",
+        "missing_rate": 0.11,
+        "outliers_detected": 0
+      }
+    ]
+  },
+  "performance_degradation": {
+    "train_to_val_drop": 0.02,
+    "val_to_prod_drop": 0.15,
+    "is_degraded": true,
+    "threshold_exceeded": true
+  },
+  "metadata": {
+    "data_source": "prod_api_v2",
+    "monitoring_window": "7_days",
+    "baseline_run_id": "run_35"
+  }
+}

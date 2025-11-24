@@ -1,0 +1,62 @@
+{
+  "run_id": "run_101",
+  "model_name": "fraud_detection_model",
+  "model_version": "v3.1",
+  "timestamp": "2025-11-23T11:45:00Z",
+  "deployment_env": "production",
+  "metrics": {
+    "train": {
+      "accuracy": 0.96,
+      "precision": 0.94,
+      "recall": 0.93,
+      "f1_score": 0.94,
+      "auc_roc": 0.98
+    },
+    "validation": {
+      "accuracy": 0.95,
+      "precision": 0.93,
+      "recall": 0.92,
+      "f1_score": 0.93,
+      "auc_roc": 0.97
+    },
+    "production": {
+      "accuracy": 0.94,
+      "precision": 0.92,
+      "recall": 0.91,
+      "f1_score": 0.92,
+      "auc_roc": 0.96,
+      "samples_evaluated": 25630
+    }
+  },
+  "data_drift": {
+    "global_drift_score": 0.08,
+    "drift_detection_method": "PSI",
+    "drifted_features": [],
+    "stable_features": [
+      "transaction_amount",
+      "merchant_category",
+      "time_of_day",
+      "device_type",
+      "location_country",
+      "user_age"
+    ]
+  },
+  "data_quality": {
+    "missing_values_rate": 0.01,
+    "outliers_rate": 0.02,
+    "duplicate_rate": 0.0005,
+    "schema_violations": 0,
+    "features_with_issues": []
+  },
+  "performance_degradation": {
+    "train_to_val_drop": 0.01,
+    "val_to_prod_drop": 0.01,
+    "is_degraded": false,
+    "threshold_exceeded": false
+  },
+  "metadata": {
+    "data_source": "realtime_stream",
+    "monitoring_window": "24_hours",
+    "baseline_run_id": "run_98"
+  }
+}

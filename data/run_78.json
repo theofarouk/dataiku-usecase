@@ -1,0 +1,74 @@
+{
+  "run_id": "run_78",
+  "model_name": "customer_churn_predictor",
+  "model_version": "v1.8",
+  "timestamp": "2025-11-22T09:15:00Z",
+  "deployment_env": "production",
+  "metrics": {
+    "train": {
+      "accuracy": 0.84,
+      "precision": 0.82,
+      "recall": 0.80,
+      "f1_score": 0.81,
+      "auc_roc": 0.88
+    },
+    "validation": {
+      "accuracy": 0.82,
+      "precision": 0.80,
+      "recall": 0.78,
+      "f1_score": 0.79,
+      "auc_roc": 0.86
+    },
+    "production": {
+      "accuracy": 0.79,
+      "precision": 0.77,
+      "recall": 0.75,
+      "f1_score": 0.76,
+      "auc_roc": 0.83,
+      "samples_evaluated": 8920
+    }
+  },
+  "data_drift": {
+    "global_drift_score": 0.18,
+    "drift_detection_method": "KS-test",
+    "drifted_features": [
+      {
+        "feature_name": "monthly_usage_minutes",
+        "drift_score": 0.22,
+        "severity": "low",
+        "distribution_shift": "mean increased by 8%"
+      },
+      {
+        "feature_name": "customer_service_calls",
+        "drift_score": 0.19,
+        "severity": "low",
+        "distribution_shift": "slight right skew"
+      }
+    ],
+    "stable_features": ["contract_type", "tenure_months", "monthly_charges", "payment_method"]
+  },
+  "data_quality": {
+    "missing_values_rate": 0.03,
+    "outliers_rate": 0.05,
+    "duplicate_rate": 0.001,
+    "schema_violations": 0,
+    "features_with_issues": [
+      {
+        "feature_name": "monthly_usage_minutes",
+        "missing_rate": 0.04,
+        "outliers_detected": 45
+      }
+    ]
+  },
+  "performance_degradation": {
+    "train_to_val_drop": 0.02,
+    "val_to_prod_drop": 0.03,
+    "is_degraded": false,
+    "threshold_exceeded": false
+  },
+  "metadata": {
+    "data_source": "warehouse_batch",
+    "monitoring_window": "14_days",
+    "baseline_run_id": "run_70"
+  }
+}

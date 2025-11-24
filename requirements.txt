@@ -1,0 +1,17 @@
+# AI Model Auditor Agent - Dependencies
+
+# Required for LLM integration
+mistralai>=0.1.0          # Mistral AI API client
+python-dotenv>=1.0.0      # Load environment variables from .env file
+
+# Python 3.7+ required
+
+# Optional production dependencies:
+# pandas>=1.5.0          # Data manipulation
+# numpy>=1.23.0          # Numerical operations
+# scikit-learn>=1.2.0    # ML utilities and drift detection
+# openai>=1.0.0          # OpenAI API integration
+# anthropic>=0.8.0       # Anthropic Claude API
+# mlflow>=2.0.0          # MLOps platform integration
+# evidently>=0.4.0       # ML monitoring and drift detection
+# great-expectations>=0.17.0  # Data quality validation
