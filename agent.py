@@ -6,8 +6,7 @@ An agentic system that autonomously audits ML models in production to detect
 risks related to performance degradation, data drift, feature instability, and
 data quality issues. Generates executive-level audit reports for AI governance.
 
-Author: AI Governance Team
-Date: 2025-11-23
+Théo Maad - IMT Nord Europe 
 """
 
 import json
